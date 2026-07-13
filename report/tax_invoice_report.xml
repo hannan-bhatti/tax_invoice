@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Report Action -->
+    <record id="action_report_tax_invoice" model="ir.actions.report">
+        <field name="name">Sale Tax Invoice</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tax_invoice.report_tax_invoice</field>
+        <field name="report_file">tax_invoice.report_tax_invoice</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Sale Tax Invoice - %s' % (object.name or '')</field>
+    </record>
+
+    <!-- Inherit Default Invoice Report -->
+    <template id="report_tax_invoice_document"
+              inherit_id="account.report_invoice_document"
+              primary="True">
+
+        <xpath expr="//t[@t-set='layout_document_title']" position="replace">
+            <t t-set="layout_document_title">
+                <span>Sales Tax Invoice </span>
+                <span t-if="o.name and o.name != '/'" t-field="o.name"/>
+            </t>
+        </xpath>
+
+    </template>
+
+    <!-- Main Report -->
+    <template id="report_tax_invoice">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.partner_id.lang"/>
+                <t t-call="tax_invoice.report_tax_invoice_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>
