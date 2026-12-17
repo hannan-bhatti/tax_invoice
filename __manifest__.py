@@ -21,8 +21,8 @@ Compatible with:
 * Odoo 19 Community
 * Odoo 19 Enterprise
 """,
-    'author': 'EBITDA Solutions LLP',
-    'website': 'https://www.ebitdasolutions.com',
+    'author': 'Azentra Consulting',
+    'website': 'https://azentraconsulting.vercel.app',
     'category': 'Accounting/Reporting',
     'license': 'LGPL-3',
     'depends': [
